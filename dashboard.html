@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Property Tax System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>TaxTrack</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="active"><span>Dashboard</span></a></li>
+                <li><a href="map.html"><span>Map View</span></a></li>
+                <li><a href="properties.html"><span>Properties</span></a></li>
+            </ul>
+            <div class="logout-btn" onclick="logout()">
+                <span>Logout</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Dashboard Summary</h1>
+                <div class="user-info">
+                    Welcome, <span id="user-display">User</span>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="card">
+                    <h3>Total Properties</h3>
+                    <div class="value" id="total-props">0</div>
+                </div>
+                <div class="card">
+                    <h3>Paid Properties</h3>
+                    <div class="value" id="paid-props" style="color: var(--success-color);">0</div>
+                </div>
+                <div class="card">
+                    <h3>Unpaid Properties</h3>
+                    <div class="value" id="unpaid-props" style="color: var(--danger-color);">0</div>
+                </div>
+                <div class="card">
+                    <h3>Total Revenue</h3>
+                    <div class="value" id="total-revenue">₦0</div>
+                </div>
+            </div>
+
+            <!-- Summary Table -->
+            <div class="table-container">
+                <div style="padding: 1rem; font-weight: bold; border-bottom: 1px solid #eee;">Recent Property Updates</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Property ID</th>
+                            <th>Owner Name</th>
+                            <th>Last Payment</th>
+                            <th>Amount Due</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboard-table-body">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties - Property Tax System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>TaxTrack</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><span>Dashboard</span></a></li>
+                <li><a href="map.html"><span>Map View</span></a></li>
+                <li><a href="properties.html" class="active"><span>Properties</span></a></li>
+            </ul>
+            <div class="logout-btn" onclick="logout()">
+                <span>Logout</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h1>Property Directory</h1>
+                <div class="user-info">
+                    Welcome, <span id="user-display">User</span>
+                </div>
+            </header>
+
+            <!-- Filters -->
+            <div class="card mb-1" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px;">
+                    <input type="text" id="search-input" placeholder="Search by ID or Owner..." style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div>
+                    <select id="status-filter" style="padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px;">
+                        <option value="all">All Status</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Owing">Owing</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Properties Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Property ID</th>
+                            <th>Owner Name</th>
+                            <th>Last Payment</th>
+                            <th>Amount Due</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="properties-table-body">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="property-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Property Details</h2>
+            <hr class="mb-1">
+            <div id="modal-body"></div>
+            <div id="modal-footer" style="margin-top: 1.5rem; text-align: right;">
+                <button id="pay-btn" class="btn btn-primary" style="width: auto; padding: 0.5rem 2rem;">Pay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/properties.js"></script>
+</body>
+</html>

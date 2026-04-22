@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map View - Property Tax System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>TaxTrack</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><span>Dashboard</span></a></li>
+                <li><a href="map.html" class="active"><span>Map View</span></a></li>
+                <li><a href="properties.html"><span>Properties</span></a></li>
+            </ul>
+            <div class="logout-btn" onclick="logout()">
+                <span>Logout</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h1>Karu Property Map</h1>
+                <div class="user-info">
+                    Welcome, <span id="user-display">User</span>
+                </div>
+            </header>
+
+            <div id="map"></div>
+        </main>
+    </div>
+
+    <!-- Modal for property details -->
+    <div id="property-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Property Details</h2>
+            <hr class="mb-1">
+            <div id="modal-body">
+                <!-- Details injected here -->
+            </div>
+            <div id="modal-footer" style="margin-top: 1.5rem; text-align: right;">
+                <button id="pay-btn" class="btn btn-primary" style="width: auto; padding: 0.5rem 2rem;">Pay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>
